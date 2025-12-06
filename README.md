@@ -179,34 +179,6 @@ The collected data will be saved to `hand_landmarks.csv` with the format:
    - **Red text**: "..." (if confidence is too low or no hand detected)
    - **FPS counter**: Real-time frames per second
 
-## 🧠 Model Architecture
-
-The neural network model uses the following architecture:
-
-```
-Input Layer: 63 features (21 hand landmarks × 3 coordinates)
-    ↓
-Dense Layer: 128 neurons, ReLU activation
-    ↓
-Dropout: 0.3
-    ↓
-Dense Layer: 256 neurons, ReLU activation
-    ↓
-Dropout: 0.3
-    ↓
-Dense Layer: 128 neurons, ReLU activation
-    ↓
-Output Layer: N neurons (one per class), Softmax activation
-```
-
-**Model Details**:
-
-- **Optimizer**: Adam
-- **Loss Function**: Categorical Crossentropy
-- **Metrics**: Accuracy
-- **Regularization**: Dropout layers (30%) to prevent overfitting
-- **Early Stopping**: Monitors validation loss with patience of 5 epochs
-
 ## 📊 Dataset
 
 The project includes:
@@ -257,7 +229,6 @@ Each class folder contains approximately 1500 images, providing a substantial da
 - **Low accuracy**
   - Collect more training data (aim for 200+ samples per class)
   - Ensure good lighting and clear hand visibility during data collection
-  - Try adjusting model hyperparameters (epochs, batch size, learning rate)
 
 ### Performance Issues
 
@@ -286,17 +257,3 @@ For more detailed information about this project, including methodology, experim
 
 - `Machine Learning project-document.pdf` - Complete project documentation
 - `Machine Learning project-document.doc` - Project document in Word format
-
-## 📄 License
-
-This project is part of a Machine Learning course project. Please refer to the project documentation for more details.
-
-## 👥 Contributing
-
-This is an educational project. Feel free to fork and modify for your own learning purposes.
-
-## 🙏 Acknowledgments
-
-- MediaPipe team for the excellent hand tracking solution
-- TensorFlow/Keras for the deep learning framework
-- ASL community for sign language resources
